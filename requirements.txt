@@ -1,0 +1,8 @@
+flask
+python-dotenv
+pandas
+sentence-transformers
+faiss-cpu
+groq
+numpy
+flask-cors

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hadith Bot - AI Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button class="new-chat-btn" id="new-chat-btn">
+                    <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+                        <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    New Chat
+                </button>
+            </div>
+
+            <div class="chat-list" id="chat-list">
+                <!-- Chat sessions will be dynamically added here -->
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="theme-toggle" id="theme-toggle">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" width="20" height="20">
+                        <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2" />
+                        <path
+                            d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" width="20" height="20">
+                        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Dark Mode</span>
+                </button>
+                <div class="app-info">
+                    <span class="app-title">🕌 Hadith Bot</span>
+                    <span class="app-version">v1.0</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Mobile Header -->
+            <div class="mobile-header">
+                <button class="menu-toggle" id="menu-toggle">
+                    <svg viewBox="0 0 24 24" fill="none" width="24" height="24">
+                        <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+                <h1>🕌 Hadith Bot</h1>
+                <button class="new-chat-btn-mobile" id="new-chat-btn-mobile">
+                    <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+                        <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="chat-container">
+                <div id="chat-history" class="chat-history">
+                    <!-- Welcome message -->
+                    <div class="welcome-screen" id="welcome-screen">
+                        <div class="welcome-content">
+                            <h1>🕌 Hadith Bot</h1>
+                            <p>Your AI assistant for Islamic knowledge and Hadith</p>
+                            <div class="example-prompts">
+                                <div class="example-prompt">
+                                    <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+                                        <path d="M8 12h8M8 8h8M8 16h5" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" />
+                                    </svg>
+                                    <span>What does Islam say about prayer?</span>
+                                </div>
+                                <div class="example-prompt">
+                                    <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+                                        <path d="M8 12h8M8 8h8M8 16h5" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" />
+                                    </svg>
+                                    <span>Tell me about charity in Islam</span>
+                                </div>
+                                <div class="example-prompt">
+                                    <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+                                        <path d="M8 12h8M8 8h8M8 16h5" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" />
+                                    </svg>
+                                    <span>What are the pillars of Islam?</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="input-area">
+                    <div class="input-wrapper">
+                        <textarea id="user-input" placeholder="Ask about Hadith and Islamic knowledge..." rows="1"
+                            autocomplete="off"></textarea>
+                        <button id="send-btn">
+                            <svg viewBox="0 0 24 24" fill="none" class="send-icon">
+                                <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="input-hint">Press Enter to send, Shift+Enter for new line</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Sidebar overlay for mobile -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
